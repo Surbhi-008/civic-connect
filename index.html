@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civic Connect - Collaborative Issue Resolution Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🏛️ Civic Connect</h2>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link" data-page="home">Home</a>
+                <a href="#" class="nav-link" data-page="report" id="reportLink" style="display:none;">Report Issue</a>
+                <a href="#" class="nav-link" data-page="track" id="trackLink" style="display:none;">My Issues</a>
+                <a href="#" class="nav-link" data-page="feed">Issue Feed</a>
+                <a href="#" class="nav-link" data-page="analytics">Analytics</a>
+                <a href="#" class="nav-link" data-page="profile" id="profileLink" style="display:none;">Profile</a>
+                <button class="btn btn--primary btn--sm" id="loginBtn">Login</button>
+                <button class="btn btn--outline btn--sm" id="logoutBtn" style="display:none;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Landing Page -->
+    <main id="homePage" class="page active">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Civic Connect</h1>
+                    <p class="hero-subtitle">Collaborative Issue Resolution Platform</p>
+                    <p class="hero-description">
+                        Report civic issues, track progress, and work together to make your community better. 
+                        A transparent platform connecting citizens with local authorities.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn--primary btn--lg" id="heroReportBtn">Report Issue</button>
+                        <button class="btn btn--outline btn--lg" id="heroLoginBtn">Login / Register</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h3>How It Works</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h4>Report Issues</h4>
+                        <p>Easily report potholes, broken streetlights, garbage issues, and more with photos and location details.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h4>Track Progress</h4>
+                        <p>Monitor the status of your reported issues and see real-time updates from authorities.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🤝</div>
+                        <h4>Community Engagement</h4>
+                        <p>Vote on issues, add comments, and collaborate with neighbors to prioritize community needs.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h4>Authority Response</h4>
+                        <p>Direct communication with local authorities and transparent resolution processes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Page -->
+    <main id="loginPage" class="page">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="loginTab">Login</button>
+                    <button class="auth-tab" id="registerTab">Register</button>
+                </div>
+
+                <div id="loginForm" class="auth-form active">
+                    <h3>Welcome Back</h3>
+                    <form id="loginFormElement">
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                    </form>
+                </div>
+
+                <div id="registerForm" class="auth-form">
+                    <h3>Create Account</h3>
+                    <form id="registerFormElement">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="registerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="registerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="registerPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Address</label>
+                            <input type="text" class="form-control" id="registerAddress" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Role</label>
+                            <select class="form-control" id="registerRole" required>
+                                <option value="citizen">Citizen</option>
+                                <option value="authority">Authority</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="registerPassword" required>
+                        </div>
+                        <!-- City Field -->
+<div class="form-group">
+  <label class="form-label">City</label>
+  <input type="text" class="form-control" id="registerCity" required>
+</div>
+<!-- Pin Code Field -->
+<div class="form-group">
+  <label class="form-label">PIN Code</label>
+  <input type="text" class="form-control" id="registerPin" required pattern="[0-9]{6}">
+</div>
+<!-- Email Verification -->
+<div class="form-group">
+  <label class="form-label">Enter Email Verification Code</label>
+  <input type="text" class="form-control" id="registerEmailCode" required>
+  <button type="button" class="btn btn--outline btn--sm mt-8" id="sendEmailCodeBtn">Send Email Code</button>
+</div>
+<!-- Phone Verification -->
+<div class="form-group">
+  <label class="form-label">Enter Phone Verification Code</label>
+  <input type="text" class="form-control" id="registerPhoneCode" required>
+  <button type="button" class="btn btn--outline btn--sm mt-8" id="sendPhoneCodeBtn">Send Phone Code</button>
+</div>
+
+                        <button type="submit" class="btn btn--primary btn--full-width">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Report Issue Page -->
+    <main id="reportPage" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h2>Report New Issue</h2>
+                <p>Help improve your community by reporting civic issues</p>
+            </div>
+            
+            <div class="report-form-container">
+                <form id="reportFormElement" class="report-form">
+                    <div class="form-group">
+                        <label class="form-label">Issue Title</label>
+                        <input type="text" class="form-control" id="issueTitle" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select class="form-control" id="issueCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="Potholes">Potholes</option>
+                            <option value="Streetlights">Streetlights</option>
+                            <option value="Garbage/Waste">Garbage/Waste</option>
+                            <option value="Water Leakage">Water Leakage</option>
+                            <option value="Drainage">Drainage</option>
+                            <option value="Traffic Issues">Traffic Issues</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Priority Level</label>
+                        <select class="form-control" id="issuePriority" required>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-control" id="issueLocation" required>
+                        <button type="button" class="btn btn--outline btn--sm mt-8" id="locationBtn">
+                            📍 Use Current Location
+                        </button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="issueDescription" rows="4" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Photo</label>
+                        <input type="file" class="form-control" id="issuePhoto" accept="image/*">
+                        <div id="photoPreview" class="photo-preview"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn--primary btn--full-width">Submit Issue Report</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Track Issues Page (Citizens) -->
+    <main id="trackPage" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h2>My Reported Issues</h2>
+                <div class="track-controls">
+                    <select class="form-control" id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="open">Open</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="resolved">Resolved</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="myIssuesList" class="issues-list"></div>
+        </div>
+    </main>
+
+    <!-- Authority Dashboard -->
+    <main id="authorityPage" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h2>Authority Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalIssues">0</div>
+                        <div class="stat-label">Total Issues</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="openIssues">0</div>
+                        <div class="stat-label">Open Issues</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="resolvedIssues">0</div>
+                        <div class="stat-label">Resolved</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="authority-controls">
+                <select class="form-control" id="authorityFilter">
+                    <option value="all">All Issues</option>
+                    <option value="open">Open</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+                <select class="form-control" id="priorityFilter">
+                    <option value="all">All Priorities</option>
+                    <option value="high">High Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="low">Low Priority</option>
+                </select>
+            </div>
+            
+            <div id="authorityIssuesList" class="issues-list"></div>
+        </div>
+    </main>
+
+    <!-- Issue Feed Page -->
+    <main id="feedPage" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h2>Community Issues</h2>
+                <div class="feed-controls">
+                    <input type="text" class="form-control" id="searchInput" placeholder="Search issues...">
+                    <select class="form-control" id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="Potholes">Potholes</option>
+                        <option value="Streetlights">Streetlights</option>
+                        <option value="Garbage/Waste">Garbage/Waste</option>
+                        <option value="Water Leakage">Water Leakage</option>
+                        <option value="Drainage">Drainage</option>
+                        <option value="Traffic Issues">Traffic Issues</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="issuesFeed" class="issues-feed"></div>
+        </div>
+    </main>
+
+    <!-- Analytics Page -->
+    <main id="analyticsPage" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h2>Analytics & Reports</h2>
+            </div>
+            
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h4>Issues by Category</h4>
+                    <div id="categoryChart" class="chart-container"></div>
+                </div>
+                
+                <div class="analytics-card">
+                    <h4>Resolution Status</h4>
+                    <div id="statusChart" class="chart-container"></div>
+                </div>
+                
+                <div class="analytics-card">
+                    <h4>Priority Distribution</h4>
+                    <div id="priorityChart" class="chart-container"></div>
+                </div>
+                
+                <div class="analytics-card">
+                    <h4>Recent Activity</h4>
+                    <div id="activityFeed" class="activity-feed"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Profile Page -->
+    <main id="profilePage" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h2>Profile</h2>
+            </div>
+            
+            <div class="profile-container">
+                <div class="profile-info">
+                    <h4 id="profileName">User Profile</h4>
+                    <p id="profileEmail"></p>
+                    <p id="profileRole"></p>
+                    <p id="profilePhone"></p>
+                    <p id="profileAddress"></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Issue Detail Modal -->
+    <div id="issueModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalIssueTitle">Issue Details</h3>
+                <button class="modal-close" id="modalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="modalIssueContent"></div>
+                
+                <div class="authority-actions" id="authorityActions" style="display:none;">
+                    <h4>Authority Actions</h4>
+                    <div class="form-group">
+                        <label class="form-label">Update Status</label>
+                        <select class="form-control" id="modalStatusUpdate">
+                            <option value="open">Open</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Response Note</label>
+                        <textarea class="form-control" id="modalResponse" placeholder="Add response or update..."></textarea>
+                    </div>
+                    <button class="btn btn--primary" id="updateIssueBtn">Update Issue</button>
+                </div>
+                
+                <div class="comments-section">
+                    <h4>Comments</h4>
+                    <div id="modalComments"></div>
+                    <div class="add-comment">
+                        <textarea class="form-control" id="newComment" placeholder="Add a comment..."></textarea>
+                        <button class="btn btn--primary btn--sm mt-8" id="addCommentBtn">Add Comment</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Success!</h3>
+                <button class="modal-close" id="successModalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="successMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
